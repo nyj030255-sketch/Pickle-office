@@ -33,8 +33,18 @@
 
 ## 2. Firebase 실시간 DB 연결
 
-무료 **Firebase Realtime Database** 하나만 있으면 다른 기기·다른 피클과 같은 비서실을 씁니다.
-DB 주소를 넣는 방법은 세 가지이며, 우선순위는 `?db=` → 화면 설정 → `config.js` 입니다.
+**이미 연결되어 있습니다.** 아래 프로젝트의 Realtime Database 주소가 `config.js` 에 들어 있어서, 페이지를 열면 바로 실시간 모드로 동작합니다.
+
+| 항목 | 값 |
+| --- | --- |
+| 프로젝트 | `pickle-office-f1429` (Spark 무료 플랜) |
+| DB 주소 | `https://pickle-office-f1429-default-rtdb.firebaseio.com` |
+| 규칙 | 테스트 모드 (`.read/.write: true`) — 만료 시 갱신 필요 |
+
+실시간 모드에서는 오피스 맵 · 회의실 · 작업실이 모두 이 DB를 함께 읽고 씁니다.
+양쿵(ㅇ, 라일락)과 친구 피클 4명, 채팅·작업·안건 예시가 이미 들어가 있습니다.
+
+DB 주소를 바꾸거나 다른 프로젝트를 쓰려면 아래 세 가지 방법 중 하나를 쓰면 됩니다. 우선순위는 `?db=` → 화면 설정 → `config.js` 입니다.
 
 ### (1) `config.js` 에 넣기 (가장 간단)
 
@@ -56,7 +66,7 @@ window.PICKLE_CONFIG = {
 https://nyj030255-sketch.github.io/Pickle-office/?db=https://내프로젝트-default-rtdb.firebaseio.com
 ```
 
-`?demo=1` 을 붙이면 DB 설정과 무관하게 항상 데모 모드로 엽니다.
+`?demo=1` 을 붙이면 이번 접속만 DB 없이 데모 모드로 엽니다(설정은 바뀌지 않습니다).
 
 ### Firebase 준비 (5분)
 

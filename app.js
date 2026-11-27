@@ -624,7 +624,7 @@
         el.className = 'char no-anim';
         el.dataset.id = p.id;
         el.innerHTML = '<div class="bubble"></div>' +
-          '<div class="char-body"><div class="char-face"></div><span class="zzz">z</span><span class="char-shadow"></span></div>' +
+          '<div class="char-body"><div class="char-face"></div><span class="zzz" aria-hidden="true">z</span><span class="char-shadow"></span></div>' +
           '<div class="name-tag"><i class="dot"></i><span class="nm"></span></div>';
         layer.appendChild(el);
         charEls.set(p.id, el);
@@ -654,7 +654,8 @@
       const bubble = el.querySelector('.bubble');
       const text = String(p.bubble || '').trim();
       const fresh = p.isMain || (p.updatedAt && Date.now() - p.updatedAt < 20 * 60 * 1000);
-      const roomy = i < 2 || p.isMain;
+      const maxBubbles = window.innerWidth < 700 ? 1 : 2;
+      const roomy = i < maxBubbles || p.isMain;
       if (bubble.textContent !== text) bubble.textContent = text;
       bubble.classList.toggle('show', !!text && !!fresh && roomy);
       el.querySelector('.nm').textContent = p.name;
