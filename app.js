@@ -654,8 +654,9 @@
       const bubble = el.querySelector('.bubble');
       const text = String(p.bubble || '').trim();
       const fresh = p.isMain || (p.updatedAt && Date.now() - p.updatedAt < 20 * 60 * 1000);
+      const roomy = i < 2 || p.isMain;
       if (bubble.textContent !== text) bubble.textContent = text;
-      bubble.classList.toggle('show', !!text && !!fresh);
+      bubble.classList.toggle('show', !!text && !!fresh && roomy);
       el.querySelector('.nm').textContent = p.name;
 
       if (el.classList.contains('no-anim')) {
@@ -1190,7 +1191,9 @@
     Store.data = demoSeed();
     bindEvents();
     renderAll();
-    setView(['map', 'meet', 'work'].indexOf(prefs.view) !== -1 ? prefs.view : 'map');
+    setView(['map', 'meet', 'work'].indexOf(location.hash.replace('#', '')) !== -1
+      ? location.hash.replace('#', '')
+      : (['map', 'meet', 'work'].indexOf(prefs.view) !== -1 ? prefs.view : 'map'));
     startDemo();
 
     if (bootDbUrl) {
