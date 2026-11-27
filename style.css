@@ -299,8 +299,8 @@ a:hover{text-decoration:underline;}
   background:linear-gradient(160deg,#fdf5e8,#eeddc6);
   box-shadow:inset 0 0 0 1.5px rgba(150,115,70,.22),0 5px 10px rgba(120,90,60,.1);
 }
-.laptop2{position:absolute;left:20%;top:26%;width:34%;height:34%;border-radius:2px;background:#3b3550;}
-.cup2{position:absolute;right:14%;top:32%;width:12%;height:26%;border-radius:50%;background:#ffb59e;}
+.laptop2{position:absolute;left:6%;top:26%;width:34%;height:34%;border-radius:2px;background:#3b3550;}
+.cup2{position:absolute;right:8%;top:32%;width:12%;height:26%;border-radius:50%;background:#ffb59e;}
 .cabinet{
   position:absolute;left:88%;top:58%;width:9%;height:26%;
   border-radius:5px;background:#e6dff6;
@@ -340,6 +340,31 @@ a:hover{text-decoration:underline;}
 }
 .plant-s{width:26px;height:26px;}
 .plant-l{width:46px;height:46px;}
+
+/* --- 책상 구역 러그·소품 --- */
+.rug-desk{
+  position:absolute;left:4%;top:56%;width:92%;height:38%;
+  border-radius:16px;
+  background:
+    repeating-linear-gradient(90deg,rgba(167,139,250,.13) 0 16px,rgba(167,139,250,.05) 16px 32px),
+    radial-gradient(120% 150% at 15% 0%,rgba(255,255,255,.6),rgba(255,255,255,0) 62%);
+  box-shadow:inset 0 0 0 1px rgba(167,139,250,.16);
+}
+.side-table{
+  position:absolute;right:5%;bottom:10%;width:10%;height:13%;
+  border-radius:6px;
+  background:linear-gradient(160deg,#fdf5e8,#eeddc6);
+  box-shadow:inset 0 0 0 1.5px rgba(150,115,70,.2),0 3px 7px rgba(120,90,60,.12);
+}
+.side-table i{
+  position:absolute;left:50%;top:50%;width:36%;height:36%;
+  transform:translate(-50%,-50%);border-radius:50%;background:#cfeee2;
+}
+.lamp{
+  position:absolute;right:15%;top:12%;width:22px;height:22px;border-radius:50%;
+  background:radial-gradient(circle at 50% 45%,#fff9dd,#ffd479);
+  box-shadow:0 0 26px rgba(255,212,121,.55),0 0 0 2px rgba(255,255,255,.55);
+}
 
 /* --- 캐릭터 --- */
 .char-layer{position:absolute;inset:0;z-index:6;pointer-events:none;}
@@ -518,6 +543,7 @@ a:hover{text-decoration:underline;}
 }
 .msg-meta time{font-size:10px;color:#b3adc6;font-variant-numeric:tabular-nums;}
 .msg-text{
+  display:inline-block;max-width:100%;
   font-size:13px;line-height:1.62;color:var(--ink);
   background:var(--surface-2);
   border:1px solid var(--line-2);

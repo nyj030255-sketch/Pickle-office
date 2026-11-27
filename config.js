@@ -17,8 +17,8 @@
    ========================================================= */
 
 window.PICKLE_CONFIG = {
-  /* 예: "https://pickle-office-default-rtdb.asia-southeast1.firebasedatabase.app" */
-  FIREBASE_DATABASE_URL: "",
+  /* 피클 합동 비서실 실시간 DB (Firebase Realtime Database · Spark 무료 플랜) */
+  FIREBASE_DATABASE_URL: "https://pickle-office-f1429-default-rtdb.firebaseio.com",
 
   /* 회의실에서 내 이름으로 표시될 이름 */
   USER_NAME: "나영재",
