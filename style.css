@@ -422,26 +422,29 @@ a:hover{text-decoration:underline;}
 }
 
 .bubble{
-  position:absolute;bottom:calc(100% - 12px);
-  max-width:158px;
+  position:absolute;left:50%;bottom:calc(100% - 12px);
+  width:max-content;max-width:158px;
   padding:6px 10px;
   border-radius:12px;
   background:rgba(255,255,255,.97);
   box-shadow:0 6px 16px rgba(70,50,130,.14);
   font-size:11px;font-weight:600;line-height:1.35;color:var(--ink-2);
   text-align:center;
-  opacity:0;transform:translateY(6px) scale(.92);
+  opacity:0;transform:translate(-50%,6px) scale(.92);
   transition:opacity .25s,transform .25s;
   pointer-events:none;
-  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.char[data-main="1"] .bubble{
   white-space:normal;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;
 }
 .bubble::after{
   content:"";position:absolute;left:50%;bottom:-5px;
   width:9px;height:9px;transform:translateX(-50%) rotate(45deg);
   background:rgba(255,255,255,.97);border-radius:2px;
 }
-.bubble.show{opacity:1;transform:translateY(0) scale(1);}
+.bubble.show{opacity:1;transform:translate(-50%,0) scale(1);}
 
 .name-tag{
   margin-top:1px;

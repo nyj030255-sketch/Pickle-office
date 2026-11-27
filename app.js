@@ -571,9 +571,9 @@
 
   const SLOTS = {
     desk:    [[0.16, 0.68], [0.46, 0.74], [0.76, 0.68], [0.31, 0.74], [0.61, 0.74]],
-    board:   [[0.36, 0.74], [0.58, 0.68], [0.76, 0.74], [0.22, 0.86], [0.48, 0.86]],
-    meeting: [[0.50, 0.88], [0.13, 0.54], [0.87, 0.54], [0.50, 0.12], [0.30, 0.82]],
-    lounge:  [[0.40, 0.76], [0.57, 0.70], [0.72, 0.78], [0.30, 0.38], [0.55, 0.38]],
+    board:   [[0.50, 0.80], [0.68, 0.70], [0.84, 0.84], [0.36, 0.88], [0.60, 0.90]],
+    meeting: [[0.50, 0.88], [0.13, 0.54], [0.87, 0.54], [0.50, 0.12], [0.30, 0.84]],
+    lounge:  [[0.40, 0.76], [0.57, 0.68], [0.72, 0.80], [0.30, 0.38], [0.55, 0.38]],
   };
 
   function computeSlots() {
@@ -654,8 +654,9 @@
 
       const bubble = el.querySelector('.bubble');
       const text = String(p.bubble || '').trim();
+      const fresh = p.isMain || (p.updatedAt && Date.now() - p.updatedAt < 20 * 60 * 1000);
       if (bubble.textContent !== text) bubble.textContent = text;
-      bubble.classList.toggle('show', !!text);
+      bubble.classList.toggle('show', !!text && !!fresh);
       el.querySelector('.nm').textContent = p.name;
 
       if (el.classList.contains('no-anim')) {
